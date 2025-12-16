@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Damodi - Travel App</title>
+
+    <style>
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            background-color: #f8f9fa;
+        }
+
+        /* ============================================
+           HERO SECTION - FULLY RESPONSIVE
+           ============================================ */
+
+        .hero-section {
+            position: relative;
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            contain: layout;
+        }
+
+        /* Video background container */
+        .hero-video-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        /* Video element styling */
+        .hero-video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            transform: translate(-50%, -50%);
+            object-fit: cover;
+        }
+
+        /* Fallback image for unsupported browsers */
+        .hero-video-fallback {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 0;
+        }
+
+        /* Deep green overlay */
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                135deg,
+                rgba(20, 60, 50, 0.75) 0%,
+                rgba(15, 45, 38, 0.82) 50%,
+                rgba(10, 35, 30, 0.88) 100%
+            );
+            z-index: 2;
+        }
+
+        /* Navigation */
+        .hero-nav {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 4;
+            padding: 1rem 1.5rem;
+        }
+
+        .hero-nav-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .hero-logo {
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: #ffffff;
+            letter-spacing: 0.03em;
+        }
+
+        .hero-nav-links {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+
+        .hero-nav-links a {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.2s ease;
+            font-size: 0.95rem;
+        }
+
+        .hero-nav-links a:hover {
+            opacity: 1;
+        }
+
+        .nav-cta {
+            padding: 0.5rem 1.25rem;
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(6px);
+        }
+
+        /* Mobile menu toggle (hidden by default) */
+        .mobile-menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: #ffffff;
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+
+        /* Content container */
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            max-width: 1200px;
+            width: 90%;
+            padding: 2rem 1rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        /* Typed headline */
+        .hero-headline {
+            font-size: clamp(1.75rem, 5vw, 3.5rem);
+            font-weight: 700;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+            color: #ffffff;
+            text-align: center;
+            min-height: 3rem;
+        }
+
+        /* Booking search box */
+        .booking-box {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 1000px;
+            width: 100%;
+        }
+
+        .booking-tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid #e0e0e0;
+            padding-bottom: 1rem;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+        }
+
+        .booking-tabs::-webkit-scrollbar {
+            display: none;
+        }
+
+        .booking-tab {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1rem;
+            background: transparent;
+            border: none;
+            border-radius: 8px 8px 0 0;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: #666;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .booking-tab.active {
+            color: #1a4d3e;
+            background: #f0f8f5;
+        }
+
+        .booking-tab-icon {
+            font-size: 1.25rem;
+        }
+
+        .booking-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-label {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .form-input {
+            padding: 0.875rem 1rem;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #1a4d3e;
+        }
+
+        .search-button {
+            grid-column: 1 / -1;
+            padding: 1rem 2rem;
+            background: #1a4d3e;
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(26, 77, 62, 0.3);
+        }
+
+        .search-button:hover {
+            background: #245a4a;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(26, 77, 62, 0.4);
+        }
+
+        /* Features section */
+        .features-section {
+            padding: 4rem 1.5rem;
+            background: #ffffff;
+        }
+
+        .features-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .features-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .features-header h2 {
+            font-size: clamp(1.75rem, 4vw, 2.75rem);
+            color: #1a4d3e;
+            margin-bottom: 1rem;
+        }
+
+        .features-header p {
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .feature-card {
+            padding: 1.75rem;
+            background: #f8f9fa;
+            border-radius: 12px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            font-size: clamp(1.25rem, 2vw, 1.5rem);
+            color: #1a4d3e;
+            margin-bottom: 0.75rem;
+        }
+
+        .feature-card p {
+            color: #666;
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        /* Destinations section */
+        .destinations-section {
+            padding: 4rem 1.5rem;
+            background: #f8f9fa;
+        }
+
+        .destinations-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .destinations-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .destinations-header h2 {
+            font-size: clamp(1.75rem, 4vw, 2.75rem);
+            color: #1a4d3e;
+            margin-bottom: 1rem;
+        }
+
+        .destinations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .destination-card {
+            border-radius: 12px;
+            overflow: hidden;
+            background: #ffffff;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .destination-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .destination-image {
+            width: 100%;
+            height: 220px;
+            overflow: hidden;
+        }
+
+        .destination-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .destination-content {
+            padding: 1.5rem;
+        }
+
+        .destination-content h3 {
+            font-size: clamp(1.25rem, 2vw, 1.5rem);
+            color: #1a4d3e;
+            margin-bottom: 0.5rem;
+        }
+
+        .destination-content p {
+            color: #666;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .destination-link {
+            display: inline-block;
+            color: #1a4d3e;
+            font-weight: 600;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        .destination-link:hover {
+            color: #245a4a;
+        }
+
+        /* Footer */
+        .footer {
+            background: #0f2d26;
+            color: #ffffff;
+            padding: 3rem 1.5rem 2rem;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-column h4 {
+            font-size: 1.15rem;
+            margin-bottom: 1rem;
+            color: #ffffff;
+        }
+
+        .footer-column p {
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.65rem;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .footer-links a:hover {
+            color: #ffffff;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 1.5rem;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.85rem;
+            line-height: 1.8;
+        }
+
+        /* Loading state */
+        .hero-section.loading .hero-content {
+            opacity: 0;
+            animation: fadeIn 0.8s ease-in 0.3s forwards;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ============================================
+           MOBILE RESPONSIVE BREAKPOINTS
+           ============================================ */
+
+        /* Tablet (768px and below) */
+        @media (max-width: 768px) {
+            .hero-nav {
+                padding: 1rem;
+            }
+
+            .hero-nav-links {
+                display: none;
+            }
+
+            .mobile-menu-toggle {
+                display: block;
+            }
+
+            .hero-content {
+                padding: 1.5rem 0.75rem;
+                gap: 1.5rem;
+            }
+
+            .hero-headline {
+                min-height: 2.5rem;
+            }
+
+            .booking-box {
+                padding: 1.5rem;
+                border-radius: 12px;
+            }
+
+            .booking-tabs {
+                gap: 0.25rem;
+                margin-bottom: 1.25rem;
+            }
+
+            .booking-tab {
+                padding: 0.625rem 0.75rem;
+                font-size: 0.85rem;
+            }
+
+            .booking-tab-icon {
+                font-size: 1.1rem;
+            }
+
+            .booking-form {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .search-button {
+                padding: 0.875rem 1.5rem;
+                font-size: 1rem;
+            }
+
+            .features-section,
+            .destinations-section {
+                padding: 3rem 1rem;
+            }
+
+            .features-header,
+            .destinations-header {
+                margin-bottom: 2rem;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+                gap: 1.25rem;
+            }
+
+            .destinations-grid {
+                grid-template-columns: 1fr;
+                gap: 1.25rem;
+            }
+
+            .destination-image {
+                height: 200px;
+            }
+
+            .footer {
+                padding: 2.5rem 1rem 1.5rem;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 1.75rem;
+            }
+        }
+
+
+
+
+
+        /* Small mobile (480px and below) */
+        @media (max-width: 480px) {
+            .hero-nav {
+                padding: 0.875rem;
+            }
+
+            .hero-logo {
+                font-size: 1.1rem;
+            }
+
+            .hero-content {
+                width: 95%;
+                padding: 1rem 0.5rem;
+            }
+
+            .booking-box {
+                padding: 1.25rem;
+            }
+
+            .booking-tabs {
+                padding-bottom: 0.75rem;
+            }
+
+            .booking-tab {
+                padding: 0.5rem 0.625rem;
+                font-size: 0.8rem;
+            }
+
+            .form-label {
+                font-size: 0.8rem;
+            }
+
+            .form-input {
+                padding: 0.75rem 0.875rem;
+                font-size: 0.95rem;
+            }
+
+            .search-button {
+                padding: 0.8rem 1.25rem;
+                font-size: 0.95rem;
+            }
+
+            .feature-card {
+                padding: 1.5rem;
+            }
+
+            .feature-icon {
+                font-size: 2.25rem;
+            }
+
+            .destination-image {
+                height: 180px;
+            }
+
+            .destination-content {
+                padding: 1.25rem;
+            }
+
+            .footer-bottom {
+                font-size: 0.8rem;
+            }
+        }
+
+        /* Very small mobile (360px and below) */
+        @media (max-width: 360px) {
+            .hero-headline {
+                font-size: 1.5rem;
+            }
+
+            .booking-box {
+                padding: 1rem;
+            }
+
+            .booking-tab {
+                padding: 0.5rem;
+                font-size: 0.75rem;
+                gap: 0.25rem;
+            }
+
+            .booking-tab-icon {
+                font-size: 1rem;
+            }
+
+            .feature-card,
+            .destination-content {
+                padding: 1.25rem;
+            }
+        }
+
+        /* Landscape mobile optimization */
+        @media (max-height: 600px) and (orientation: landscape) {
+            .hero-section {
+                min-height: auto;
+                padding: 6rem 0 2rem;
+            }
+
+            .hero-headline {
+                font-size: 1.75rem;
+                min-height: 2rem;
+            }
+
+            .booking-box {
+                padding: 1.25rem;
+            }
+
+            .hero-content {
+                gap: 1rem;
+            }
+        }
+
+        /* Accessibility: Reduce motion */
+        @media (prefers-reduced-motion: reduce) {
+            .hero-video,
+            .hero-content,
+            .feature-card:hover,
+            .destination-card:hover,
+            .search-button:hover {
+                animation: none;
+                transform: none;
+            }
+
+            .booking-tab,
+            .form-input,
+            .destination-link {
+                transition: none;
+            }
+        }
+
+        /* High DPI screens optimization */
+        @media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+            .hero-video {
+                image-rendering: -webkit-optimize-contrast;
+                image-rendering: crisp-edges;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+
+<!-- ============================================
+     HERO SECTION WITH VIDEO BACKGROUND
+     ============================================ -->
+<section class="hero-section loading" id="hero">
+    <!-- Navigation -->
+    <nav class="hero-nav">
+        <div class="hero-nav-inner">
+            <div class="hero-logo">Damodi</div>
+            <button class="mobile-menu-toggle" aria-label="Menu">☰</button>
+            <ul class="hero-nav-links">
+                <li><a href="#explore">Explore</a></li>
+                <li><a href="#experiences">Experiences</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#download" class="nav-cta">Get App</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Video background -->
+    <div class="hero-video-container">
+        <video
+            class="hero-video"
+            autoplay
+            muted
+            loop
+            playsinline
+            poster="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1920 1080'%3E%3Crect fill='%231a4d3e' width='1920' height='1080'/%3E%3C/svg%3E"
+        >
+            <source src="damodi-hero-demo.mp4" type="video/mp4">
+            <img
+                class="hero-video-fallback"
+                src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1920 1080'%3E%3Crect fill='%231a4d3e' width='1920' height='1080'/%3E%3C/svg%3E"
+                alt="Travel background"
+            >
+        </video>
+    </div>
+
+    <!-- Deep green overlay -->
+    <div class="hero-overlay"></div>
+
+    <!-- Hero content with typed headline and booking box -->
+    <div class="hero-content">
+        <h1 class="hero-headline" id="typed-headline"></h1>
+        
+        <!-- Booking search box -->
+        <div class="booking-box">
+            <div class="booking-tabs">
+                <button class="booking-tab">
+                    <span class="booking-tab-icon">🏨</span>
+                    Hotels & Homes
+                </button>
+                <button class="booking-tab active">
+                    <span class="booking-tab-icon">✈️</span>
+                    Flights
+                </button>
+                <button class="booking-tab">
+                    <span class="booking-tab-icon">🚗</span>
+                    Rides
+                </button>
+                <button class="booking-tab">
+                    <span class="booking-tab-icon">🚊</span>
+                    Trains
+                </button>
+                <button class="booking-tab">
+                    <span class="booking-tab-icon">🎫</span>
+                    Tours
+                </button>
+                <button class="booking-tab">
+                    <span class="booking-tab-icon">📅</span>
+                    Events
+                </button>
+            </div>
+
+            <form class="booking-form" onsubmit="return false;">
+                <div class="form-group">
+                    <label class="form-label">Destination</label>
+                    <input 
+                        type="text" 
+                        class="form-input" 
+                        placeholder="City, hotel, or landmark"
+                        value="London"
+                    >
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Check-in</label>
+                    <input 
+                        type="date" 
+                        class="form-input"
+                        value="2024-12-16"
+                    >
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Check-out</label>
+                    <input 
+                        type="date" 
+                        class="form-input"
+                        value="2024-12-17"
+                    >
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Guests</label>
+                    <input 
+                        type="text" 
+                        class="form-input" 
+                        placeholder="2 adults, 0 children"
+                        value="2 adults, 0 children"
+                    >
+                </div>
+                <button type="submit" class="search-button">🔍 Search</button>
+            </form>
+
+        </div>
+
+    </div>
+</section>
+
+
+
+<!-- ============================================
+     DESTINATIONS SECTION
+     ============================================ -->
+<section class="destinations-section" id="experiences">
+    <div class="destinations-container">
+        <div class="destinations-header">
+            <h2>Dive in with Damodi</h2>
+        </div>
+        <div class="destinations-grid">
+            <div class="destination-card">
+                <div class="destination-image">
+                    <img src="first.png" alt="Visit New Places">
+                </div>
+                <div class="destination-content">
+                    <h3>Visit New Places</h3>
+                    <p>Explore iconic landmarks like Big Ben, The Eiffel Tower, and Buckingham Palace. Immerse yourself in centuries of history.</p>
+                    <a href="#" class="destination-link">Discover More →</a>
+                </div>
+            </div>
+            <div class="destination-card">
+                <div class="destination-image">
+                    <img src="art.jpg" alt="Arts & Culture">
+                </div>
+                <div class="destination-content">
+                    <h3>Arts & Culture</h3>
+                    <p>Visit world-class museums, galleries, and theaters. Experience many other vibrant cultural scenes.</p>
+                    <a href="#" class="destination-link">Explore Now →</a>
+                </div>
+            </div>
+            <div class="destination-card">
+                <div class="destination-image">
+                    <img src="garden.jpg" alt="Parks & Gardens">
+                </div>
+                <div class="destination-content">
+                    <h3>Parks & Gardens</h3>
+                    <p>Relax in beautiful Parks, stroll through serene Gardens, or enjoy a picnic in a nice Park.</p>
+                    <a href="#" class="destination-link">Find Peace →</a>
+                </div>
+            </div>
+            <div class="destination-card">
+                <div class="destination-image">
+                    <img src="food.jpg" alt="Food & Dining">
+                </div>
+                <div class="destination-content">
+                    <h3>Food & Dining</h3>
+                    <p>From Michelin-starred restaurants to authentic street food, discover diverse culinary scene.</p>
+                    <a href="#" class="destination-link">Dig in →</a>
+                </div>
+            </div>
+            <div class="destination-card">
+                <div class="destination-image">
+                    <img src="shopping.jpg" alt="Shopping Districts">
+                </div>
+                <div class="destination-content">
+                    <h3>Shopping Districts</h3>
+                    <p>Balenciaga, Dolce & Gabbana, Gucci and more await. Shop till you drop in style.</p>
+                    <a href="#" class="destination-link">Start Shopping →</a>
+                </div>
+            </div>
+            <div class="destination-card">
+                <div class="destination-image">
+                    <img src="night.jpg" alt="Nightlife">
+                </div>
+                <div class="destination-content">
+                    <h3>Nightlife</h3>
+                    <p>Experience different Cities after dark with rooftop bars, live music venues, and exclusive clubs.</p>
+                    <a href="#" class="destination-link">Explore Nightlife →</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+<!-- ============================================
+     FEATURES SECTION
+     ============================================ -->
+<section class="features-section" id="explore">
+    <div class="features-container">
+        <div class="features-header">
+            <h2>Why Choose Damodi?</h2>
+            <p>Experience travel like never before with our comprehensive services and expert guidance</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">💰</div>
+                <h3>Best Price Guarantee</h3>
+                <p>We match any lower price you find. Book with confidence knowing you're getting the best deal available.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🏨</div>
+                <h3>Hotel Booking Guarantee</h3>
+                <p>Your reservation is secure. We guarantee your booking or provide a full refund with alternative options.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🛡️</div>
+                <h3>Stay Guarantee</h3>
+                <p>If your accommodation doesn't match the description, we'll find you a comparable or better alternative.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⭐</div>
+                <h3>Authentic Reviews</h3>
+                <p>Read real reviews from verified travelers. Make informed decisions with honest feedback.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📞</div>
+                <h3>24/7 Support</h3>
+                <p>Our travel experts are available around the clock to assist you with any questions or concerns.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🗺️</div>
+                <h3>Local Experiences</h3>
+                <p>Discover hidden gems and authentic experiences curated by local experts in every destination.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+
+<!-- ============================================
+     FOOTER
+     ============================================ -->
+<footer class="footer" id="about">
+    <div class="footer-container">
+        <div class="footer-grid">
+            <div class="footer-column">
+                <h4>Damodi</h4>
+                <p style="color: rgba(255, 255, 255, 0.8); margin-bottom: 1rem;">
+                    Your trusted travel companion for exploring the world's most amazing destinations.
+                </p>
+            </div>
+            <div class="footer-column">
+                <h4>Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="#explore">Explore</a></li>
+                    <li><a href="#experiences">Experiences</a></li>
+                    <li><a href="#destinations">Destinations</a></li>
+                    <li><a href="#blog">Travel Blog</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Support</h4>
+                <ul class="footer-links">
+                    <li><a href="#help">Help Center</a></li>
+                    <li><a href="#contact">Contact Us</a></li>
+                    <li><a href="#faq">FAQs</a></li>
+                    <li><a href="#booking">Manage Booking</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Company</h4>
+                <ul class="footer-links">
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#careers">Careers</a></li>
+                    <li><a href="#press">Press</a></li>
+                    <li><a href="#partners">Partners</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Damodi. <br>All rights reserved- This webpage was built as part of an ongoing assessment. <br>
+            <a href="#privacy" style="color: inherit; text-decoration: underline;">Privacy Policy</a> | <a href="#terms" style="color: inherit; text-decoration: underline;">Terms of Service</a></p>
+        </div>
+    </div>
+</footer>
+
+
+
+
+<!-- ============================================
+     JAVASCRIPT
+     ============================================ -->
+
+<script>
+
+    (function() {
+        'use strict';
+
+        const heroSection = document.getElementById('hero');
+        const heroVideo = document.querySelector('.hero-video');
+
+        // Remove loading class once content is ready
+        window.addEventListener('load', function() {
+            heroSection.classList.remove('loading');
+        });
+
+        // Video handling
+        if (heroVideo) {
+            heroVideo.addEventListener('canplay', function() {
+                const playPromise = heroVideo.play();
+                if (playPromise !== undefined) {
+                    playPromise.catch(function(error) {
+                        console.log('Video autoplay prevented:', error);
+                    });
+                }
+            });
+
+            heroVideo.addEventListener('error', function(e) {
+                console.log('Video failed to load - fallback image will display');
+            });
+
+            if ('IntersectionObserver' in window) {
+                const videoObserver = new IntersectionObserver(
+                    function(entries) {
+                        entries.forEach(function(entry) {
+                            if (entry.isIntersecting) {
+                                if (heroVideo.paused) {
+                                    heroVideo.play().catch(function() {});
+                                }
+                            } else {
+                                if (!heroVideo.paused) {
+                                    heroVideo.pause();
+                                }
+                            }
+                        });
+                    },
+                    { threshold: 0.25 }
+                );
+                videoObserver.observe(heroSection);
+            }
+        }
+
+        // Handle window resize
+        let resizeTimeout;
+        window.addEventListener('resize', function() {
+            clearTimeout(resizeTimeout);
+            resizeTimeout = setTimeout(function() {
+                if (heroVideo) {
+                    heroVideo.style.display = 'none';
+                    void heroVideo.offsetHeight;
+                    heroVideo.style.display = '';
+                }
+            }, 250);
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href.length > 1) {
+                    const target = document.querySelector(href);
+                    if (target) {
+                        e.preventDefault();
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                }
+            });
+        });
+
+        // Typing effect for headline
+        (function typeHeadline() {
+            const el = document.getElementById('typed-headline');
+            if (!el) return;
+
+            const fullText = 'Explore the World with Damodi';
+            el.textContent = '';
+
+            let index = 0;
+            const speed = 100;
+
+            const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (prefersReducedMotion) {
+                el.textContent = fullText;
+                return;
+            }
+
+            function typeLetter() {
+                if (index < fullText.length) {
+                    el.textContent += fullText.charAt(index);
+                    index++;
+                    setTimeout(typeLetter, speed);
+                }
+            }
+
+            setTimeout(typeLetter, 1000);
+        })();
+
+        // Booking tabs functionality
+        const tabs = document.querySelectorAll('.booking-tab');
+        tabs.forEach(function(tab) {
+            tab.addEventListener('click', function() {
+                tabs.forEach(function(t) {
+                    t.classList.remove('active');
+                });
+                this.classList.add('active');
+            });
+        });
+    })();
+
+
+</script>
+
+
+</body>
+</html>
